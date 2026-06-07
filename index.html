@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit Proposta AI — Propostas, Contratos e Follow-up Profissionais com IA</title>
+  <meta name="description" content="Gere propostas comerciais, contratos e e-mails de follow-up profissionais em PDF e Word editável usando a sua própria IA. Instala uma vez, usa pra sempre, sem mensalidade.">
+
+  <!-- ============================================================= -->
+  <!--  TODO: TROCAR O LINK DE CHECKOUT DA CAKTO                     -->
+  <!--  Procure por "#COLAR-LINK-CHECKOUT-CAKTO" neste arquivo       -->
+  <!--  (aparece em 2 botões "Comprar agora") e substitua pelo       -->
+  <!--  link real de checkout que a Cakto vai te dar.                -->
+  <!-- ============================================================= -->
+
+  <style>
+    :root {
+      --preto: #111111;
+      --grafite: #1d1d1f;
+      --cinza-escuro: #3a3a3c;
+      --cinza: #6e6e73;
+      --cinza-claro: #d2d2d7;
+      --cinza-fundo: #f5f5f7;
+      --branco: #ffffff;
+      --destaque: #c8a14a;        /* dourado sóbrio */
+      --destaque-escuro: #a8842f;
+      --raio: 14px;
+      --sombra: 0 4px 24px rgba(0,0,0,.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--grafite);
+      background: var(--branco);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- HERÓI ---------- */
+    .hero {
+      background: linear-gradient(165deg, #111111 0%, #2a2a2c 100%);
+      color: var(--branco);
+      padding: 84px 0 76px;
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--destaque);
+      border: 1px solid rgba(200,161,74,.45);
+      border-radius: 999px;
+      padding: 6px 16px;
+      margin-bottom: 26px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: 22px;
+    }
+    .hero h1 .accent { color: var(--destaque); }
+    .hero p.sub {
+      font-size: clamp(16px, 2.4vw, 19px);
+      color: #d6d6da;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    /* ---------- BOTÃO ---------- */
+    .btn {
+      display: inline-block;
+      background: var(--destaque);
+      color: #1a1407;
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: 999px;
+      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+      box-shadow: 0 6px 20px rgba(200,161,74,.35);
+    }
+    .btn:hover { background: var(--destaque-escuro); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,161,74,.45); }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--branco);
+      border: 1px solid rgba(255,255,255,.4);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      margin-top: 16px;
+      transition: background .15s ease;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+    /* ---------- SEÇÕES ---------- */
+    section { padding: 64px 0; }
+    .section-alt { background: var(--cinza-fundo); }
+
+    h2 {
+      font-size: clamp(23px, 3.6vw, 30px);
+      font-weight: 700;
+      letter-spacing: -.015em;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .section-lead {
+      text-align: center;
+      color: var(--cinza);
+      max-width: 620px;
+      margin: 0 auto 40px;
+      font-size: 17px;
+    }
+
+    /* ---------- BENEFÍCIOS ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--branco);
+      border: 1px solid var(--cinza-claro);
+      border-radius: var(--raio);
+      padding: 24px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .card .check {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--destaque);
+      color: #1a1407;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px;
+      margin-top: 2px;
+    }
+    .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 3px; }
+    .card p { font-size: 14.5px; color: var(--cinza); }
+
+    /* ---------- DESTAQUE "POR QUE IMPORTA" ---------- */
+    .pullquote {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .pullquote .big {
+      font-size: clamp(26px, 4.5vw, 38px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+    }
+    .pullquote .big strong { color: var(--destaque-escuro); }
+
+    /* ---------- PRIVACIDADE ---------- */
+    .privacy-box {
+      background: var(--preto);
+      color: var(--branco);
+      border-radius: var(--raio);
+      padding: 40px 34px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .privacy-box .shield { font-size: 34px; margin-bottom: 14px; }
+    .privacy-box h2 { color: var(--branco); }
+    .privacy-box p { color: #d0d0d4; font-size: 16px; max-width: 600px; margin: 12px auto 0; }
+    .lgpd-badge {
+      display: inline-block;
+      margin-top: 22px;
+      font-size: 13px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--destaque);
+      border: 1px solid rgba(200,161,74,.45);
+      border-radius: 999px;
+      padding: 6px 16px;
+    }
+
+    /* ---------- O QUE VOCÊ RECEBE ---------- */
+    .receive-list {
+      max-width: 620px;
+      margin: 0 auto;
+      list-style: none;
+    }
+    .receive-list li {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--cinza-claro);
+      font-size: 16.5px;
+    }
+    .receive-list li:last-child { border-bottom: none; }
+    .receive-list .dot {
+      flex-shrink: 0;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--grafite); color: var(--branco);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; margin-top: 1px;
+    }
+
+    /* ---------- PREÇO / CTA FINAL ---------- */
+    .price-section { text-align: center; }
+    .price-card {
+      background: var(--branco);
+      border: 2px solid var(--preto);
+      border-radius: 20px;
+      padding: 44px 32px;
+      max-width: 460px;
+      margin: 0 auto;
+      box-shadow: var(--sombra);
+    }
+    .price-card .label {
+      font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--cinza); margin-bottom: 10px;
+    }
+    .price-card .value {
+      font-size: clamp(40px, 8vw, 54px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1;
+    }
+    .price-card .value small { font-size: 22px; font-weight: 600; vertical-align: super; }
+    .price-card .once {
+      display: inline-block;
+      margin: 12px 0 26px;
+      font-size: 15px;
+      color: var(--grafite);
+      background: var(--cinza-fundo);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .price-card .btn { width: 100%; }
+    .price-card .nofee { margin-top: 16px; font-size: 13.5px; color: var(--cinza); }
+
+    /* ---------- AMOSTRA PDF ---------- */
+    .sample {
+      text-align: center;
+    }
+    .sample .pdf-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--branco);
+      border: 1px solid var(--cinza-claro);
+      border-radius: var(--raio);
+      padding: 16px 26px;
+      text-decoration: none;
+      color: var(--grafite);
+      font-weight: 600;
+      font-size: 16px;
+      transition: border-color .15s ease, box-shadow .15s ease;
+      box-shadow: var(--sombra);
+    }
+    .sample .pdf-link:hover { border-color: var(--destaque); box-shadow: 0 8px 26px rgba(0,0,0,.12); }
+    .sample .pdf-icon {
+      background: var(--destaque); color: #1a1407;
+      font-size: 12px; font-weight: 800;
+      padding: 4px 8px; border-radius: 6px; letter-spacing: .05em;
+    }
+
+    /* ---------- RODAPÉ ---------- */
+    footer {
+      background: var(--preto);
+      color: #9a9aa0;
+      text-align: center;
+      padding: 40px 0;
+      font-size: 14px;
+    }
+    footer strong { color: var(--branco); }
+
+    /* ---------- RESPONSIVO ---------- */
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 48px 0; }
+      .hero { padding: 60px 0 56px; }
+      .privacy-box { padding: 32px 22px; }
+      .price-card { padding: 34px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HERÓI ===================== -->
+  <header class="hero">
+    <div class="container">
+      <span class="tag">Instala uma vez · Usa pra sempre</span>
+      <h1>Kit Proposta AI — Propostas, Contratos e Follow-up <span class="accent">Profissionais com IA</span></h1>
+      <p class="sub">Gere propostas comerciais, contratos e e-mails de follow-up profissionais em PDF e Word editável — usando a sua própria IA. Instala uma vez, usa pra sempre, sem mensalidade.</p>
+      <!-- ►►► LINK DE CHECKOUT DA CAKTO (1 de 2) ►►► -->
+      <a class="btn" href="#COLAR-LINK-CHECKOUT-CAKTO">Comprar agora</a>
+      <br>
+      <a class="btn-outline" href="#preco">Ver o que está incluso</a>
+    </div>
+  </header>
+
+  <!-- ===================== BENEFÍCIOS ===================== -->
+  <section>
+    <div class="container">
+      <h2>O que o Kit faz por você</h2>
+      <p class="section-lead">Tudo que você precisa para enviar uma proposta que parece de agência — e dar o follow-up que fecha negócio.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="check">✓</span>
+          <div>
+            <h3>Proposta em PDF e Word editável</h3>
+            <p>Documento pronto para enviar e fácil de ajustar quando precisar.</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="check">✓</span>
+          <div>
+            <h3>Contrato de prestação de serviço</h3>
+            <p>Formaliza o acordo e protege os dois lados.</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="check">✓</span>
+          <div>
+            <h3>Sequência de 5 e-mails de follow-up</h3>
+            <p>Cadência pronta nos dias D+1, D+3, D+7, D+14 e D+30.</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="check">✓</span>
+          <div>
+            <h3>Versão WhatsApp da proposta</h3>
+            <p>Mensagem enxuta para enviar pelo canal que o cliente mais usa.</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="check">✓</span>
+          <div>
+            <h3>Bloco de credibilidade</h3>
+            <p>Seção pronta para apresentar você e gerar confiança.</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="check">✓</span>
+          <div>
+            <h3>Cronograma de entregas</h3>
+            <p>Deixa claro prazos e etapas — o cliente sabe o que esperar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== POR QUE IMPORTA ===================== -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="pullquote">
+        <p class="big"><strong>70% dos orçamentos são perdidos por falta de follow-up.</strong> Quem acompanha de forma estruturada fecha até <strong>30% mais</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AMOSTRA DO PRODUTO ===================== -->
+  <section class="sample">
+    <div class="container">
+      <h2>Veja o resultado real</h2>
+      <p class="section-lead">Esta é uma proposta de verdade gerada pelo Kit. Abra e veja o nível de acabamento.</p>
+      <a class="pdf-link" href="exemplo-proposta.pdf" target="_blank" rel="noopener">
+        <span class="pdf-icon">PDF</span>
+        Ver exemplo de proposta gerada
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== PRIVACIDADE / LGPD ===================== -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="privacy-box">
+        <div class="shield">🔒</div>
+        <h2>Seus dados não saem da sua máquina</h2>
+        <p>Roda no seu computador. Você usa a sua própria chave de IA (OpenAI, Claude ou Gemini). Seus dados não saem da sua máquina. Sem mensalidade, sem custo escondido.</p>
+        <span class="lgpd-badge">LGPD by design</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== O QUE VOCÊ RECEBE ===================== -->
+  <section>
+    <div class="container">
+      <h2>O que você recebe</h2>
+      <p class="section-lead">Tudo entregue de uma vez, pronto para usar.</p>
+      <ul class="receive-list">
+        <li><span class="dot">1</span> Código completo</li>
+        <li><span class="dot">2</span> Manual de instalação passo a passo</li>
+        <li><span class="dot">3</span> Exemplos prontos</li>
+        <li><span class="dot">4</span> Documento de conformidade LGPD</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== PREÇO / CTA FINAL ===================== -->
+  <section id="preco" class="price-section section-alt">
+    <div class="container">
+      <h2>Um pagamento. Acesso para sempre.</h2>
+      <p class="section-lead">Sem mensalidade. Sem assinatura. Você instala uma vez e usa quando quiser.</p>
+      <div class="price-card">
+        <div class="label">Kit Proposta AI</div>
+        <div class="value"><small>R$</small>49,90</div>
+        <div class="once">✓ Pagamento único</div>
+        <!-- ►►► LINK DE CHECKOUT DA CAKTO (2 de 2) ►►► -->
+        <a class="btn" href="#COLAR-LINK-CHECKOUT-CAKTO">Comprar agora</a>
+        <p class="nofee">Sem mensalidade · Sem custo escondido</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer>
+    <div class="container">
+      <p><strong>Kit Proposta AI</strong></p>
+      <p>Roda localmente · Usa a sua própria chave de IA · LGPD by design</p>
+    </div>
+  </footer>
+
+</body>
+</html>
