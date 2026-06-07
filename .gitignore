@@ -1,0 +1,14 @@
+# Segurança redundante — NUNCA versionar código ou segredos do produto nesta landing
+.env
+.env.*
+*.py
+venv/
+.venv/
+__pycache__/
+*.pyc
+requirements.txt
+ai_adapter.py
+
+# Lixo de sistema
+.DS_Store
+Thumbs.db
